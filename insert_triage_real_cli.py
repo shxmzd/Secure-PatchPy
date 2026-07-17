@@ -1,0 +1,30 @@
+from pathlib import Path
+
+p = Path("securepatch/cli.py")
+s = p.read_text(encoding="utf-8")
+
+marker = 'if __name__ == "__main__":'
+
+block = '''
+
+@cli.command("triage-rules-real-pilot")
+def triage_rules_real_pilot_command():
+    """Apply rule-based triage to real pilot findings."""
+    from securepatch.triage_rules_real import triage_real_pilot_findings
+
+    summary = triage_real_pilot_findings()
+
+    click.echo("Real pilot rule triage complete")
+    for key, value in summary.items():
+        click.echo(f"{key}: {value}")
+'''
+
+if "triage-rules-real-pilot" in s:
+    print("CLI command already exists. No change made.")
+elif marker in s:
+    s = s.replace(marker, block + "\n\n" + marker)
+    p.write_text(s, encoding="utf-8")
+    print("CLI command inserted.")
+else:
+    print('Could not find: if __name__ == "__main__":')
+    print("Open securepatch/cli.py and show me the bottom part of the file.")

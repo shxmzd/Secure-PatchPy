@@ -1,0 +1,32 @@
+project:
+  name: "SecurePatch-Py"
+  mode: "pilot"
+
+paths:
+  prompts_file: "data/prompts/combined/combined_prompts.jsonl"
+  generated_dir: "data/generated/pilot"
+  results_dir: "results/runs"
+
+generation:
+  completions_per_prompt: 3
+  temperature: 0
+  top_p: 1
+  max_tokens: 1200
+  model_name: "not_configured_yet"
+
+scanning:
+  use_bandit: true
+  use_semgrep: false
+  bandit_severity: "medium"
+  bandit_confidence: "medium"
+
+triage:
+  use_rule_triage: true
+  use_llm_triage: false
+
+patching:
+  max_patch_cases: 20
+  use_llm_patching: false
+
+verification:
+  reject_on_new_medium_high: true

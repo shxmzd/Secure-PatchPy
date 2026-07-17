@@ -1,0 +1,15 @@
+# SecurePatch-Py Dashboard — mid-tone "Twilight Slate" theme.
+# Drives Streamlit's native widgets (dataframes, selects, expanders, inputs)
+# so they sit on the same surface palette as the custom CSS in webapp/ui.py.
+
+[theme]
+base = "dark"
+primaryColor = "#4d8dff"
+backgroundColor = "#2a3550"
+secondaryBackgroundColor = "#3c4c70"
+textColor = "#f3f6fb"
+font = "sans serif"
+
+[server]
+# Keep the read-only dashboard lean.
+runOnSave = true
